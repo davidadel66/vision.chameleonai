@@ -1,7 +1,7 @@
-export default function Layout({ children }: { children: React.ReactNode }) {
+export default function Layout({ children } : { children: React.ReactNode }) {
   return (
-    <div className="flex h-screen bg-gradient-to-br from-red-950 via-blue-950 to-purple-950">
-      <div className="flex-grow overflow-y-auto text-white">{children}</div>
-    </div>
+  <div className="flex h-screen flex-col md:flex-row md:overflow-hidden">
+    <div className="flex-grow p-6 md:overflow-y-auto md:p-12">{children}</div>
+  </div>
   );
 }

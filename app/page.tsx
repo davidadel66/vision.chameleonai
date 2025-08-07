@@ -1,10 +1,13 @@
 'use client';
 import { Button } from '@/components/ui/button';
 import { useEffect, useState } from 'react';
+import { useRouter } from "next/navigation";
 import Link from 'next/link';
+import SearchInput from '../components/searchBar'
 
 export default function App() {
   const [isVisible, setIsVisible] = useState(false);
+  const router = useRouter();
 
   useEffect(() => {
     const timer = setTimeout(() => {
@@ -14,6 +17,11 @@ export default function App() {
     return () => clearTimeout(timer);
   }, []);
 
+  const handleSearch = (ticker: string) => {
+    console.log(`ticker is ${ticker}`)
+    router.push(`/dashboard/${ticker}/technical`)
+  }
+  
   return (
     <div>
       <div className="flex flex-col items-center justify-center min-h-screen relative z-10">
@@ -38,13 +46,9 @@ export default function App() {
           className={`text-xl text-center transition-all duration-[2000ms] ease-in-out delay-1000 
               ${isVisible ? 'opacity-100' : 'opacity-0'}`}
         >
-          <Link href="/dashboard">
-            <Button
-              className={`px-9 py-4 text-large transition-all duration-300 hover:scale-110 `}
-            >
-              Get Started
-            </Button>
-          </Link>
+          <div className={`px-9 py-4 transition-all duration-300 hover:scale-110 `}>
+            <SearchInput onSubmit={handleSearch}/>
+          </div>
         </div>
       </div>
 
