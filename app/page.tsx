@@ -1,8 +1,6 @@
 'use client';
-import { Button } from '@/components/ui/button';
 import { useEffect, useState } from 'react';
 import { useRouter } from "next/navigation";
-import Link from 'next/link';
 import SearchInput from '../components/searchBar'
 
 export default function App() {
@@ -21,9 +19,9 @@ export default function App() {
     console.log(`ticker is ${ticker}`)
     router.push(`/dashboard/${ticker}/technical`)
   }
-  
+
   return (
-    <div>
+    <div className="min-h-screen bg-gradient-to-br from-red-950 via-blue-950 to-purple-950">
       <div className="flex flex-col items-center justify-center min-h-screen relative z-10">
         <div className="relative mb-16">
           <h1
@@ -47,7 +45,12 @@ export default function App() {
               ${isVisible ? 'opacity-100' : 'opacity-0'}`}
         >
           <div className={`px-9 py-4 transition-all duration-300 hover:scale-110 `}>
-            <SearchInput onSubmit={handleSearch}/>
+            <SearchInput onSubmit={handleSearch} />
+          </div>
+          <div className="mt-4 flex gap-3 text-sm text-white/70">
+            <button onClick={() => handleSearch('AAPL')} className="underline-offset-2 hover:underline">AAPL</button>
+            <button onClick={() => handleSearch('NVDA')} className="underline-offset-2 hover:underline">NVDA</button>
+            <button onClick={() => handleSearch('TSLA')} className="underline-offset-2 hover:underline">TSLA</button>
           </div>
         </div>
       </div>

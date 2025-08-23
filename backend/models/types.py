@@ -5,7 +5,7 @@ class Adjustment(Enum):
     RAW = 'raw'
     SPLIT = 'split'
     DIVIDEND = 'dividend'
-    ALL = 'ALL'
+    ALL = 'all'
 
 
 class Timeframe:

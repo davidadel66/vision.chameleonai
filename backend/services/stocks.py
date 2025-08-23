@@ -9,9 +9,8 @@ class StockGlobal:
     def __init__(self, ticker):
         self.ticker = ticker
         self.url = "https://data.alpaca.markets/v2/stocks"
-        self.adjustment = Adjustment.RAW
+        self.adjustment = Adjustment.ALL
         self.limit = 1000
-        self.timeframe = Timeframe('1Day')
         self.feed = 'sip'
         self.sort = 'desc'
         self.headers = {
@@ -21,12 +20,12 @@ class StockGlobal:
         }
 
 
-    def historicalBar(self, startDate: str, endDate: str): #YYYY-MM-DD
-        fullHistoricalBars = []
+    def historicalBar(self, startDate: str, endDate: str, timeframe: str = "1Day"): #YYYY-MM-DD
+        allBars = []
         start = startDate + 'T00%3A00%3A00Z'
         end = endDate + 'T00%3A00%3A00Z'
 
-        url = (f"{self.url}/{self.ticker}/bars?timeframe={self.timeframe.value}"
+        url = (f"{self.url}/{self.ticker}/bars?timeframe={timeframe}"
         f"&start={start}"
         f"&end={end}"
         f"&limit={self.limit}"
@@ -38,17 +37,17 @@ class StockGlobal:
         response: requests.Response = requests.get(url, headers=self.headers)
      
         bars: dict = response.json()
-        fullHistoricalBars.append(bars)
+        allBars.extend(bars.get('bars', []))
 
-        if bars['next_page_token']:
+        if bars.get('next_page_token'):
             while bars['next_page_token']:
                 next = bars['next_page_token']
                 response = requests.get((url + f'&page_token={next}'), headers=self.headers)
                 bars = response.json()
-                fullHistoricalBars.append(bars)
+                allBars.extend(bars.get('bars', []))
 
 
-        return fullHistoricalBars
+        return allBars
 
 
 # if __name__ == "__main__":

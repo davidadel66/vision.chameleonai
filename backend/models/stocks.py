@@ -21,4 +21,18 @@ class HistoricalBars(BaseModel):
     symbol: str
 
 
+class DailyBarResponse(BaseModel): 
+    date: datetime
+    open_price: float
+    close_price: float
+    high_price: float
+    low_price: float
+    volume: int
+
+    class Config:
+        from_attributes = True
+
+
+
+
 

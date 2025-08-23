@@ -1,6 +1,5 @@
 'use client';
 import React, { useState, FormEvent } from 'react';
-import GlassWrapperDiv from './ui/glass';
 
 interface SearchInputProps {
     onSubmit: (ticker: string) => void

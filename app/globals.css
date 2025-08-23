@@ -23,7 +23,7 @@
 }
 
 body {
-  @apply bg-gradient-to-br from-red-950 via-blue-950 to-purple-950 font-sans;
+  @apply bg-white text-gray-900 font-sans antialiased;
 }
 
 html {
